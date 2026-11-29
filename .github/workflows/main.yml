@@ -1,0 +1,64 @@
+name: Build Joely installers
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyinstaller
+
+      - run: pyinstaller --noconfirm --onefile --windowed --name 'JOELY AI' launcher.py
+
+      - run: choco install innosetup -y
+
+      - run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" setup.iss'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JOELY-Windows-Installer
+          path: output/*.exe
+          if-no-files-found: error
+
+  macos:
+    strategy:
+      matrix:
+        include:
+          - runner: macos-15
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x86_64
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install pyinstaller
+
+      - run: pyinstaller --noconfirm --windowed --name 'JOELY AI' --osx-bundle-identifier org.joely.ai launcher.py
+
+      - run: |
+          mkdir staging
+          ditto 'dist/JOELY AI.app' 'staging/JOELY AI.app'
+          ln -s /Applications staging/Applications
+          hdiutil create -volname 'JOELY AI' -srcfolder staging -ov -format UDZO 'JOELY-AI-v0.3-macOS-${{ matrix.arch }}.dmg'
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JOELY-macOS-${{ matrix.arch }}
+          path: '*.dmg'
+          if-no-files-found: error
