@@ -1,48 +1,18 @@
-discover (unittest.loader._FailedTest.discover) ... ERROR
-
-======================================================================
-ERROR: discover (unittest.loader._FailedTest.discover)
-----------------------------------------------------------------------
-AttributeError: module '__main__' has no attribute 'discover'
-
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-FAILED (errors=1)
 test_bad_name (test_engineering.EngineeringTests.test_bad_name) ... ok
 test_no_docker (test_engineering.EngineeringTests.test_no_docker) ... ok
 test_revisions_export (test_engineering.EngineeringTests.test_revisions_export) ... ok
 test_traversal (test_engineering.EngineeringTests.test_traversal) ... ok
-test_joely (unittest.loader._FailedTest.test_joely) ... ERROR
+test_deep (test_intelligence.Tests.test_deep) ... ok
+test_fast (test_intelligence.Tests.test_fast) ... ok
+test_memory (test_joely.Tests.test_memory) ... ok
+test_persistence (test_joely.Tests.test_persistence) ... ok
 test_cache (test_learning.Tests.test_cache) ... ok
 test_failure (test_learning.Tests.test_failure) ... ok
 test_learning (test_learning.Tests.test_learning) ... ok
 test_offline (test_learning.Tests.test_offline) ... ok
 test_routing (test_learning.Tests.test_routing) ... ok
 
-======================================================================
-ERROR: test_joely (unittest.loader._FailedTest.test_joely)
 ----------------------------------------------------------------------
-ImportError: Failed to import test module: test_joely
-Traceback (most recent call last):
-  File "/usr/lib/python3.13/unittest/loader.py", line 396, in _find_test_path
-    module = self._get_module_from_name(name)
-  File "/usr/lib/python3.13/unittest/loader.py", line 339, in _get_module_from_name
-    __import__(name)
-    ~~~~~~~~~~^^^^^^
-  File "/mnt/data/joely-v3/test_joely.py", line 13, in <module>
-    unittest.main()
-    ~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.13/unittest/main.py", line 104, in __init__
-    self.runTests()
-    ~~~~~~~~~~~~~^^
-  File "/usr/lib/python3.13/unittest/main.py", line 277, in runTests
-    sys.exit(1)
-    ~~~~~~~~^^^
-SystemExit: 1
+Ran 13 tests in 0.070s
 
-
-----------------------------------------------------------------------
-Ran 10 tests in 0.046s
-
-FAILED (errors=1)
+OK

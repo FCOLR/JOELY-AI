@@ -1,12 +1,12 @@
 [Setup]
 AppId=JoelyAI
 AppName=JOELY AI
-AppVersion=0.3
+AppVersion=0.4
 DefaultDirName={localappdata}\Programs\JoelyAI
 DefaultGroupName=JOELY AI
 PrivilegesRequired=lowest
 OutputDir=output
-OutputBaseFilename=JOELY-AI-v0.3-Windows-Setup
+OutputBaseFilename=JOELY-AI-v0.4-Windows-Setup
 Compression=lzma2
 SolidCompression=yes
 [Files]
